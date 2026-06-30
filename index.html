@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Porta Portese Roma — il mercato, le storie, la domenica</title>
+<meta name="description" content="Porta Portese Roma racconta il mercato più iconico di Roma: la storia, l'archivio visivo, la guida alla domenica, il podcast e il merchandising del mercato." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3ECDC; --paper-2:#EDE4D0; --ink:#17120E; --ink-soft:#4A4138;
+    --red:#A8362A; --red-deep:#5E1B20; --stone:#D6CAB1; --stone-line:#C9BCA0;
+    --cream-card:#FBF6EA; --apricot:#E7A99A; --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.02;margin:0;}
+  .eyebrow{font-family:"Archivo",sans-serif;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);display:inline-flex;align-items:center;gap:10px;}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--red);display:inline-block;}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;padding:14px 24px;border-radius:2px;cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);transition:transform .18s ease,background .18s ease,color .18s ease;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn--red{background:var(--red);border-color:var(--red);}
+  .btn--ghost{background:transparent;color:var(--ink);}
+  .btn--ghost:hover{background:var(--ink);color:var(--paper);}
+  .btn .arr{transition:transform .18s ease;}
+  .btn:hover .arr{transform:translateX(4px);}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px;}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(243,236,220,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--stone-line);}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;max-width:var(--maxw);margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:11px;}
+  .brand svg{width:30px;height:34px;}
+  .brand-logo{height:44px;width:auto;display:block;}
+  .hero-logo{width:min(370px,76vw);height:auto;display:block;filter:drop-shadow(0 6px 34px rgba(0,0,0,.4));}
+  .foot-logo{height:64px;width:auto;display:block;}
+  .brand .bt{font-family:"Fraunces",serif;font-weight:600;font-size:18px;line-height:.92;}
+  .brand .bt small{display:block;font-family:"Archivo",sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.34em;color:var(--ink-soft);}
+  .nav-links{display:flex;align-items:center;gap:26px;}
+  .nav-links a{font-size:14.5px;font-weight:500;letter-spacing:.02em;position:relative;padding:4px 0;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--red);transition:width .2s ease;}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+  .nav-shop{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;background:var(--red);color:var(--paper);padding:9px 18px;border-radius:2px;}
+  .nav-shop:hover{background:var(--red-deep);}
+  .menu-btn{display:none;background:none;border:0;color:var(--ink);cursor:pointer;}
+  .arch path,.arch line,.arch rect,.arch polyline{stroke:var(--ink);fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;}
+
+  /* HERO (video-ready) */
+  .hero{position:relative;min-height:90vh;display:flex;align-items:flex-end;overflow:hidden;color:var(--paper);padding:0 0 60px;}
+  .hero-media{position:absolute;inset:0;z-index:0;}
+  .hero-fallback{position:absolute;inset:0;background:
+     radial-gradient(120% 90% at 30% 20%, rgba(70,62,52,.25), transparent 60%),
+     radial-gradient(120% 120% at 80% 90%, rgba(20,16,12,.6), transparent 55%),
+     linear-gradient(160deg,#6b6051 0%,#3a332b 45%,#1c1812 100%);
+     filter:grayscale(1) contrast(1.05);}
+  .hero-fallback::after{content:"";position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;
+     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.03) saturate(1.03);}
+  .hero-scrim{position:absolute;inset:0;background:
+     linear-gradient(90deg,rgba(17,14,11,.74) 0%,rgba(17,14,11,.40) 42%,rgba(17,14,11,.22) 100%),
+     linear-gradient(180deg,rgba(17,14,11,.22) 0%,rgba(17,14,11,.42) 52%,rgba(17,14,11,.90) 100%);}
+  .hero-watermark{position:absolute;right:-40px;bottom:-30px;width:46%;max-width:520px;opacity:.10;z-index:1;}
+  .hero-watermark path,.hero-watermark line,.hero-watermark rect{stroke:#fff;}
+  .hero-inner{position:relative;z-index:2;width:100%;}
+  .hero h1{font-size:clamp(62px,12vw,168px);letter-spacing:-.025em;text-shadow:0 2px 40px rgba(0,0,0,.3);}
+  .hero h1 .l2{display:block;color:var(--apricot);font-style:italic;font-weight:500;}
+  .hero .lede{max-width:32ch;font-size:clamp(17px,2vw,21px);color:#EAE0D0;margin:20px 0 0;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;}
+  .hero .btn--ghost{color:var(--paper);border-color:var(--paper);}
+  .hero .btn--ghost:hover{background:var(--paper);color:var(--ink);}
+  .hero-meta{display:flex;gap:30px;margin-top:36px;flex-wrap:wrap;}
+  .hero-meta div{border-left:2px solid rgba(255,255,255,.4);padding-left:13px;}
+  .hero-meta b{font-family:"Fraunces",serif;font-size:24px;display:block;line-height:1;color:#fff;}
+  .hero-meta span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#C9BDAB;}
+  .hero-stamp{position:absolute;right:28px;top:90px;transform:rotate(7deg);border:2px solid var(--apricot);color:var(--apricot);font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px;border-radius:3px;line-height:1.2;text-align:center;z-index:3;}
+  .hero-stamp small{display:block;font-size:9px;letter-spacing:.18em;opacity:.85;}
+
+  .rise{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+  .rise.in{opacity:1;transform:none;}
+
+  section{position:relative;padding:78px 0;}
+  .sec-head{max-width:62ch;}
+  .sec-head h2{font-size:clamp(34px,5vw,56px);margin-top:16px;letter-spacing:-.015em;}
+  .lead{font-size:19px;color:var(--ink-soft);}
+
+  /* PROGETTO */
+  .progetto{border-top:1px solid var(--stone-line);}
+  .progetto-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start;margin-top:14px;}
+  .progetto p{margin:0 0 18px;}
+  .founder{background:var(--cream-card);border:1px solid var(--stone-line);padding:26px;border-radius:3px;}
+  .founder .q{font-family:"Fraunces",serif;font-style:italic;font-size:22px;line-height:1.35;margin:0 0 16px;}
+  .founder .who{display:flex;align-items:center;gap:13px;}
+  .founder .who .av{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:"Fraunces",serif;font-size:20px;}
+  .founder .who b{display:block;font-family:"Archivo",sans-serif;}
+  .founder .who span{font-size:13px;color:var(--ink-soft);}
+
+  /* TEASER STORIA */
+  .t-storia{background:var(--ink);color:var(--paper);overflow:hidden;}
+  .t-storia .eyebrow{color:var(--apricot);}
+  .t-storia .eyebrow::before{background:var(--apricot);}
+  .t-storia-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center;}
+  .t-storia h2{color:var(--paper);font-size:clamp(32px,4.6vw,52px);letter-spacing:-.015em;margin-top:14px;}
+  .t-storia p{color:#D9CDBC;max-width:46ch;margin-top:16px;}
+  .t-storia .btn--ghost{color:var(--paper);border-color:var(--paper);margin-top:24px;}
+  .t-storia .btn--ghost:hover{background:var(--paper);color:var(--ink);}
+  .mini-time{display:flex;gap:0;margin-top:30px;border-top:1px solid #3a2f25;}
+  .mini-time div{flex:1;padding:18px 6px 0;border-right:1px solid #3a2f25;}
+  .mini-time div:last-child{border-right:0;}
+  .mini-time b{font-family:"Fraunces",serif;font-size:26px;color:var(--apricot);display:block;line-height:1;}
+  .mini-time span{font-size:12px;color:#B7AB98;letter-spacing:.04em;}
+  .t-storia-art{display:flex;justify-content:center;}
+  .t-storia-art svg{width:100%;max-width:330px;}
+  .t-storia-art .arch path,.t-storia-art .arch line,.t-storia-art .arch rect{stroke:var(--paper);}
+
+  /* GUIDA */
+  .guida{background:var(--ink);color:var(--paper);border-top:1px solid #2a221b;}
+  .guida .eyebrow{color:var(--apricot);} .guida .eyebrow::before{background:var(--apricot);}
+  .guida h2{color:var(--paper);} .guida .lead{color:#D9CDBC;}
+  .guida-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;}
+  .orari{display:flex;gap:30px;margin-top:6px;}
+  .orari div b{font-family:"Fraunces",serif;font-size:30px;display:block;line-height:1;}
+  .orari div span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#B7AB98;}
+  .route{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .stop{position:relative;background:#211A14;border:1px solid #3a2f25;border-radius:3px;padding:30px 20px 22px;}
+  .tag{position:absolute;top:-15px;left:18px;background:var(--paper);color:var(--ink);font-family:"Archivo",sans-serif;font-weight:700;width:34px;height:38px;display:grid;place-items:center;border-radius:2px;transform:rotate(-4deg);box-shadow:2px 3px 0 rgba(0,0,0,.3);font-size:17px;}
+  .tag::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--ink);}
+  .stop h3{font-size:21px;color:var(--paper);margin:6px 0 8px;}
+  .stop .zone{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--apricot);font-weight:700;font-family:"Archivo",sans-serif;}
+  .stop p{font-size:14.5px;color:#C9BDAB;margin:8px 0 0;line-height:1.55;}
+  .guida-foot{margin-top:34px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px;color:#B7AB98;}
+  .guida-foot .btn--ghost{color:var(--paper);border-color:var(--paper);}
+  .guida-foot .btn--ghost:hover{background:var(--paper);color:var(--ink);}
+
+  /* MAPPA */
+  .mappa-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+  .mappa-card{background:var(--cream-card);border:1px solid var(--stone-line);border-radius:3px;padding:34px;box-shadow:8px 10px 0 var(--stone);}
+  .mappa-card h2{font-size:38px;letter-spacing:-.01em;}
+  .mailform{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;}
+  .mailform input{flex:1 1 230px;min-width:0;padding:14px 16px;font-size:15px;font-family:"Archivo",sans-serif;border:1.5px solid var(--ink);border-radius:2px;background:var(--paper);color:var(--ink);}
+  .mailform input::placeholder{color:#8a7f70;}
+  .mini{font-size:12.5px;color:var(--ink-soft);margin-top:12px;}
+  .mappa-visual{position:relative;display:flex;justify-content:center;}
+  .mappa-visual .frame{background:var(--paper-2);border:1px solid var(--stone-line);padding:14px;border-radius:3px;width:100%;max-width:380px;transform:rotate(-1.5deg);box-shadow:6px 8px 0 var(--stone);}
+  .ribbon{position:absolute;top:-14px;left:-14px;background:var(--red);color:var(--paper);font-family:"Archivo",sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em;padding:7px 14px;border-radius:2px;transform:rotate(-3deg);}
+
+  /* GALLERY TEASER */
+  .t-gallery{background:var(--paper-2);border-top:1px solid var(--stone-line);}
+  .t-gallery-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;}
+  .t-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px;}
+  .arch-tile{position:relative;border-radius:3px;overflow:hidden;border:1px solid var(--stone-line);aspect-ratio:3/4;filter:grayscale(1);background:linear-gradient(160deg,#8b8071,#2c261f);}
+  .arch-tile:nth-child(2){aspect-ratio:3/4;background:linear-gradient(160deg,#6f6759,#211c16);}
+  .arch-tile:nth-child(3){background:linear-gradient(160deg,#9a8e7c,#37302708);}
+  .arch-tile.tall{grid-row:span 1;}
+  .arch-tile .yr{position:absolute;left:8px;bottom:8px;font-family:"Archivo",sans-serif;font-weight:700;font-size:11px;color:#fff;background:rgba(0,0,0,.4);padding:3px 7px;border-radius:2px;letter-spacing:.04em;}
+  .arch-tile .gh{position:absolute;inset:0;display:grid;place-items:center;opacity:.5;}
+  .arch-tile .gh svg{width:55%;}
+  .arch-tile .gh svg path,.arch-tile .gh svg line{stroke:#fff;stroke-width:2;}
+
+  /* PODCAST */
+  .pod{border-top:1px solid var(--stone-line);}
+  .pod-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center;}
+  .eps{margin-top:10px;}
+  .ep{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--stone-line);}
+  .ep:first-child{border-top:1px solid var(--stone-line);}
+  .ep .play{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;flex:0 0 auto;transition:background .18s,color .18s;}
+  .ep:hover .play{background:var(--red);border-color:var(--red);color:var(--paper);}
+  .ep b{font-family:"Archivo",sans-serif;font-weight:600;font-size:15.5px;}
+  .ep span{display:block;font-size:13px;color:var(--ink-soft);}
+  .ep .dur{margin-left:auto;font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+
+  /* SHOP */
+  .shop{background:var(--paper-2);border-top:1px solid var(--stone-line);}
+  .shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px;}
+  .prod{background:var(--cream-card);border:1px solid var(--stone-line);border-radius:3px;overflow:hidden;transition:transform .2s ease;}
+  .prod:hover{transform:translateY(-4px);}
+  .prod .ph{aspect-ratio:1/1;background:var(--paper);display:grid;place-items:center;border-bottom:1px solid var(--stone-line);position:relative;}
+  .prod .ph svg{width:58%;opacity:.9;}
+  .prod .badge{position:absolute;top:12px;left:12px;font-family:"Archivo",sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:2px;background:var(--ink);color:var(--paper);}
+  .prod .badge.soon{background:var(--red);}
+  .prod .meta{padding:18px;}
+  .prod .meta h3{font-family:"Archivo",sans-serif;font-weight:700;font-size:16px;}
+  .prod .meta .price{font-family:"Fraunces",serif;font-size:20px;margin-top:4px;}
+  .prod .meta .price small{color:var(--ink-soft);font-style:italic;font-size:14px;}
+
+  /* PARTNER */
+  .partner{background:var(--ink);color:var(--paper);}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;}
+  .stats div b{font-family:"Fraunces",serif;font-size:clamp(36px,5vw,54px);display:block;line-height:1;}
+  .stats div b em{color:var(--apricot);font-style:normal;}
+  .stats div span{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#B7AB98;}
+  .partner-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:54px;padding-top:36px;border-top:1px solid #3a2f25;}
+  .partner-cta h3{color:var(--paper);font-size:clamp(26px,3.4vw,38px);max-width:18ch;}
+  .partner-cta .btn--ghost{color:var(--paper);border-color:var(--paper);}
+  .partner-cta .btn--ghost:hover{background:var(--paper);color:var(--ink);}
+
+  /* FOOTER */
+  footer{background:var(--paper);border-top:1px solid var(--stone-line);padding:54px 0 30px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;}
+  .foot-tag{font-family:"Fraunces",serif;font-style:italic;color:var(--red);font-size:18px;margin-top:8px;}
+  .foot-col h4{font-family:"Archivo",sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 14px;}
+  .foot-col a{display:block;padding:5px 0;font-size:14.5px;}
+  .foot-col a:hover{color:var(--red);}
+  .foot-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid var(--stone-line);font-size:12.5px;color:var(--ink-soft);}
+
+  @media(max-width:900px){
+    .progetto-grid,.mappa-grid,.pod-grid,.t-storia-grid{grid-template-columns:1fr;}
+    .t-storia-art{order:-1;max-width:260px;margin:0 auto;}
+    .route{grid-template-columns:repeat(2,1fr);}
+    .shop-grid{grid-template-columns:1fr 1fr;}
+    .stats{grid-template-columns:1fr 1fr;gap:34px 24px;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .t-strip{grid-template-columns:repeat(3,1fr);}
+    .t-strip .arch-tile:nth-child(4),.t-strip .arch-tile:nth-child(5){display:none;}
+    .nav-links{display:none;}
+    .menu-btn{display:block;}
+    .hero-stamp{display:none;}
+  }
+  @media(max-width:560px){
+    body{font-size:16px;} .wrap{padding:0 20px;} .nav-in{padding:12px 20px;}
+    section{padding:56px 0;} .route{grid-template-columns:1fr;} .shop-grid{grid-template-columns:1fr;}
+    .stats{grid-template-columns:1fr 1fr;} .foot-grid{grid-template-columns:1fr;}
+    .t-strip{grid-template-columns:repeat(2,1fr);} .mini-time{flex-wrap:wrap;}
+    .mini-time div{flex:1 1 40%;border-bottom:1px solid #3a2f25;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    .rise{opacity:1;transform:none;} html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html" aria-label="Porta Portese Roma — home">
+      <img class="brand-logo" src="logo-black.png" alt="Porta Portese Roma">
+    </a>
+    <nav class="nav-links" aria-label="Principale">
+      <a href="storia.html">La storia</a>
+      <a href="galleria.html">Galleria</a>
+      <a href="#guida">La guida</a>
+      <a href="#podcast">Podcast</a>
+      <a href="#shop">Shop</a>
+    </nav>
+    <a class="nav-shop" href="#shop">SHOP</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').scrollIntoView()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg></button>
+  </div>
+</header>
+
+<!-- HERO (video-ready) -->
+<section class="hero">
+  <div class="hero-media">
+    <div class="hero-fallback"></div>
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="hero-poster.jpg">
+      <source src="hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-scrim"></div>
+  </div>
+  <div class="hero-stamp">Non rubare<small>è già rubato</small></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow rise" style="color:var(--apricot);">Ogni domenica · Trastevere–Portuense</span>
+    <img class="hero-logo rise" src="logo-white.png" alt="Porta Portese Roma" style="margin:6px 0 2px;">
+    <p class="lede rise">La community del mercato più iconico di Roma. La domenica popolare, caotica e vera che non trovi nelle guide — raccontata da dentro.</p>
+    <div class="hero-cta rise">
+      <a class="btn btn--red" href="#guida">Vivi la domenica <span class="arr">→</span></a>
+      <a class="btn btn--ghost" href="storia.html">Scopri la storia</a>
+    </div>
+    <div class="hero-meta rise">
+      <div><b>1644</b><span>la porta</span></div>
+      <div><b>1945</b><span>il mercato</span></div>
+      <div><b>39k</b><span>community</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGETTO -->
+<section class="progetto" id="progetto">
+  <div class="wrap">
+    <div class="sec-head rise"><span class="eyebrow">Il progetto</span><h2>Raccontiamo il mercato<br>da dentro, ogni settimana.</h2></div>
+    <div class="progetto-grid">
+      <div class="rise">
+        <p>Porta Portese Roma è nato nel 2021 da una cosa semplice: far vedere cosa succede ogni domenica tra i banchi a chi non può esserci. Una foto, una voce, un oggetto trovato per caso.</p>
+        <p>Da lì è cresciuto da solo. Venditori, habitué, curiosi e appassionati hanno iniziato a mandarci storie, e il profilo è diventato un punto di riferimento per il mercato — online e nel quartiere. Custodiamo la memoria di un luogo nato nel dopoguerra e raccontiamo quello che è oggi.</p>
+        <a class="btn btn--ghost" href="storia.html" style="margin-top:6px;">La nostra storia <span class="arr">→</span></a>
+      </div>
+      <div class="founder rise">
+        <p class="q">"Porta Portese non è un negozio. È un posto dove ogni oggetto ha avuto un'altra vita prima della tua. Volevo che si vedesse anche da uno schermo."</p>
+        <div class="who"><span class="av">S</span><span><b>Simone Specchio</b><span>Founder, Porta Portese Roma</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEASER STORIA -->
+<section class="t-storia">
+  <div class="wrap t-storia-grid">
+    <div class="t-storia-art rise">
+      <svg viewBox="0 0 400 340" class="arch" aria-hidden="true">
+        <line x1="20" y1="330" x2="380" y2="330"/>
+        <path d="M40 330 V120 H360 V330"/>
+        <line x1="30" y1="120" x2="370" y2="120"/><line x1="46" y1="104" x2="354" y2="104"/>
+        <path d="M170 104 V92 H230 V104"/><path d="M190 92 Q200 74 210 92"/>
+        <path d="M150 330 V210 Q150 150 200 150 Q250 150 250 210 V330"/><line x1="150" y1="210" x2="250" y2="210"/>
+        <rect x="64" y="150" width="56" height="180"/><path d="M64 178 Q92 158 120 178"/><line x1="92" y1="150" x2="92" y2="330"/>
+        <rect x="280" y="150" width="56" height="180"/><path d="M280 178 Q308 158 336 178"/><line x1="308" y1="150" x2="308" y2="330"/>
+        <line x1="135" y1="120" x2="135" y2="330"/><line x1="265" y1="120" x2="265" y2="330"/>
+      </svg>
+    </div>
+    <div class="rise">
+      <span class="eyebrow">Dal 1644</span>
+      <h2>Quattro secoli<br>sotto lo stesso arco.</h2>
+      <p>Una porta voluta da un papa, un mercato nato dalle macerie della guerra, una domenica che da ottant'anni si ripete uguale e diversa. La storia di Porta Portese è la storia di Roma che non sta nei monumenti.</p>
+      <div class="mini-time">
+        <div><b>1644</b><span>Nasce la porta</span></div>
+        <div><b>1945</b><span>Il mercato del dopoguerra</span></div>
+        <div><b>Oggi</b><span>Mille banchi, ogni domenica</span></div>
+      </div>
+      <a class="btn btn--ghost" href="storia.html">Leggi la storia completa <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDA -->
+<section class="guida" id="guida">
+  <div class="wrap">
+    <div class="guida-top">
+      <div class="sec-head rise"><span class="eyebrow">La guida</span><h2>La domenica<br>a Porta Portese.</h2><p class="lead" style="margin-top:18px;">Come si vive il mercato davvero: a che ora arrivare, dove andare per ogni cosa, dove finire dopo. Scritta da chi ci va ogni settimana.</p></div>
+      <div class="orari rise"><div><b>06:30</b><span>l'ora giusta</span></div><div><b>14:00</b><span>si smonta</span></div><div><b>Dom</b><span>solo domenica</span></div></div>
+    </div>
+    <div class="route">
+      <article class="stop rise"><span class="tag">1</span><span class="zone">All'apertura</span><h3>Arriva presto</h3><p>Tra le 6:30 e le 7:00 i banchi sono ancora vuoti di gente. È il momento per contrattare e per trovare i pezzi buoni prima degli altri.</p></article>
+      <article class="stop rise"><span class="tag">2</span><span class="zone">Verso l'arco</span><h3>Abbigliamento</h3><p>Spostandoti verso l'arco trovi vintage, capi usati e cataste in cui frugare. Qui vale la pena perdere tempo.</p></article>
+      <article class="stop rise"><span class="tag">3</span><span class="zone">Piazza Ippolito Nievo</span><h3>Antiquariato</h3><p>Mobili, stampe, dischi, oggetti con una storia. La zona da battere se cerchi il pezzo da collezione.</p></article>
+      <article class="stop rise"><span class="tag">4</span><span class="zone">Via Bargoni → Trastevere</span><h3>Il mix &amp; il dopo</h3><p>In Via Bargoni un po' di tutto: utensili, stampe, vecchie lettere. Poi si chiude verso Trastevere, lungo il Tevere o per Ponte Sublicio.</p></article>
+    </div>
+    <div class="guida-foot rise"><a class="btn btn--ghost" href="#">Apri la guida completa <span class="arr">→</span></a><span>Orari indicativi · il mercato può variare. Verifica sempre prima di partire.</span></div>
+  </div>
+</section>
+
+<!-- MAPPA / MAIL -->
+<section class="mappa" id="mappa">
+  <div class="wrap mappa-grid">
+    <div class="mappa-card rise">
+      <span class="eyebrow">In regalo</span>
+      <h2 style="margin-top:14px;">La mappa del<br>mercato, gratis.</h2>
+      <p class="lead" style="font-size:16px;margin-top:14px;">Lascia la mail: ti mandiamo la mappa digitale delle zone di Porta Portese e ti avvisiamo per primo quando esce il nuovo merch.</p>
+      <form class="mailform" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.nextElementSibling.style.display='block';">
+        <input type="email" required placeholder="La tua email" aria-label="La tua email" />
+        <button class="btn btn--red" type="submit">Voglio la mappa</button>
+      </form>
+      <p class="mini" style="display:none;color:var(--red);font-weight:600;">Fatto. Controlla la posta tra poco.</p>
+      <p class="mini">Niente spam. Solo mercato, storie e novità dello shop.</p>
+    </div>
+    <div class="mappa-visual rise">
+      <div class="frame">
+        <span class="ribbon">MAPPA · ZONE</span>
+        <svg viewBox="0 0 360 300" aria-label="Anteprima della mappa del mercato">
+          <rect x="6" y="6" width="348" height="288" fill="#F3ECDC" stroke="#C9BCA0" stroke-width="1.5"/>
+          <path d="M6 60 C90 80 120 40 200 70 C260 92 300 70 354 96" fill="none" stroke="#A8362A" stroke-width="6" opacity=".5"/>
+          <path d="M40 294 L120 110 M150 294 L150 130 M210 294 L230 120 M300 294 L250 110" stroke="#C9BCA0" stroke-width="2" fill="none"/>
+          <path d="M30 200 L330 180" stroke="#C9BCA0" stroke-width="2" fill="none"/>
+          <g transform="translate(150,150)"><path d="M-22 60 V10 Q-22 -14 0 -14 Q22 -14 22 10 V60" fill="none" stroke="#17120E" stroke-width="2.4"/><path d="M-9 60 V32 Q-9 20 0 20 Q9 20 9 32 V60" fill="none" stroke="#17120E" stroke-width="2.4"/></g>
+          <circle cx="250" cy="130" r="7" fill="#A8362A"/><circle cx="90" cy="190" r="7" fill="#A8362A"/><circle cx="280" cy="220" r="7" fill="#17120E"/>
+          <text x="20" y="285" font-family="Archivo" font-size="11" fill="#4A4138" letter-spacing="2">PORTA PORTESE · ROMA</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY TEASER -->
+<section class="t-gallery">
+  <div class="wrap">
+    <div class="t-gallery-head rise">
+      <div style="max-width:50ch;"><span class="eyebrow">L'archivio</span><h2 class="sec-head" style="font-size:clamp(32px,4.6vw,52px);margin-top:14px;">Ottant'anni di domeniche,<br>in immagini.</h2></div>
+      <a class="btn btn--ghost" href="galleria.html">Apri la galleria <span class="arr">→</span></a>
+    </div>
+    <div class="t-strip rise">
+      <div class="arch-tile"><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div><span class="yr">1948</span></div>
+      <div class="arch-tile"><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div><span class="yr">1960</span></div>
+      <div class="arch-tile"><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div><span class="yr">1974</span></div>
+      <div class="arch-tile"><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div><span class="yr">1985</span></div>
+      <div class="arch-tile"><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div><span class="yr">Oggi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PODCAST -->
+<section class="pod" id="podcast">
+  <div class="wrap pod-grid">
+    <div class="rise">
+      <span class="eyebrow">Podcast</span>
+      <h2 class="sec-head" style="font-size:clamp(34px,5vw,52px);margin-top:14px;">Le Voci<br>del Mercato.</h2>
+      <p class="lead" style="margin-top:18px;">Suoni, testimonianze e racconti dei banchi. Non un audio qualsiasi: la memoria viva di Roma, raccontata da chi il mercato lo fa.</p>
+      <a class="btn btn--red" href="#" style="margin-top:24px;">Ascolta su Spotify <span class="arr">→</span></a>
+    </div>
+    <div class="eps rise">
+      <a class="ep" href="#"><span class="play" aria-hidden="true">▶</span><span><b>Ep. 5 — Chi compra all'alba</b><span>I primi clienti della domenica</span></span><span class="dur">18 min</span></a>
+      <a class="ep" href="#"><span class="play" aria-hidden="true">▶</span><span><b>Ep. 4 — Il mestiere del rigattiere</b><span>Oggetti, storie, contrattazioni</span></span><span class="dur">22 min</span></a>
+      <a class="ep" href="#"><span class="play" aria-hidden="true">▶</span><span><b>Ep. 3 — Dal dopoguerra a oggi</b><span>Come è cambiato Porta Portese</span></span><span class="dur">25 min</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="sec-head rise" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;max-width:none;">
+      <div style="max-width:50ch;"><span class="eyebrow">Lo shop</span><h2 style="margin-top:14px;">Porta a casa<br>il mercato.</h2></div>
+      <a class="btn btn--ghost" href="#">Vai allo shop <span class="arr">→</span></a>
+    </div>
+    <div class="shop-grid">
+      <article class="prod rise"><div class="ph"><span class="badge">Bestseller</span><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 38 L46 28 Q60 38 74 28 L90 38 L82 52 L74 48 V94 H46 V48 L38 52 Z" fill="none" stroke="#17120E" stroke-width="2.4"/><text x="60" y="74" font-family="Fraunces" font-size="9" text-anchor="middle" fill="#17120E">P.P.</text></svg></div><div class="meta"><h3>T-shirt "Non rubare"</h3><div class="price">€25,00</div></div></article>
+      <article class="prod rise"><div class="ph"><span class="badge soon">Novità</span><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="30" width="52" height="60" rx="2" fill="none" stroke="#17120E" stroke-width="2.4"/><path d="M34 44 H86 M50 30 V90 M50 60 H86" stroke="#C9BCA0" stroke-width="2" fill="none"/><circle cx="68" cy="50" r="4" fill="#A8362A"/></svg></div><div class="meta"><h3>Mappa del mercato (stampa)</h3><div class="price">€18,00</div></div></article>
+      <article class="prod rise"><div class="ph"><span class="badge soon">In arrivo</span><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M40 44 H80 V92 H40 Z M48 44 V36 Q48 30 60 30 Q72 30 72 36 V44" fill="none" stroke="#17120E" stroke-width="2.4"/></svg></div><div class="meta"><h3>Shopper di tela</h3><div class="price"><small>Presto disponibile</small></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER -->
+<section class="partner" id="partner">
+  <div class="wrap">
+    <div class="sec-head rise" style="max-width:none;"><span class="eyebrow" style="color:var(--apricot);">I numeri</span><h2 style="color:var(--paper);margin-top:14px;font-size:clamp(30px,4.4vw,48px);">Un mercato che parla<br>a tutta Roma. E oltre.</h2></div>
+    <div class="stats rise" style="margin-top:46px;">
+      <div><b>39<em>K</em></b><span>follower Instagram</span></div>
+      <div><b>253<em>K</em></b><span>account raggiunti / 90gg</span></div>
+      <div><b>4,4<em>★</em></b><span>valutazione su Google</span></div>
+      <div><b>72<em>%</em></b><span>pubblico italiano</span></div>
+    </div>
+    <div class="partner-cta rise"><h3>Vuoi raccontare la tua iniziativa al pubblico del mercato?</h3><a class="btn btn--ghost" href="mailto:romaportaportese@gmail.com">Collabora con noi <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img class="foot-logo" src="logo-black.png" alt="Porta Portese Roma">
+        <p class="foot-tag">"Non rubare, è già rubato."</p>
+        <p style="font-size:14px;color:var(--ink-soft);max-width:34ch;margin-top:10px;">Il progetto creativo e culturale che racconta il mercato più iconico di Roma.</p>
+      </div>
+      <div class="foot-col"><h4>Esplora</h4><a href="storia.html">La storia</a><a href="galleria.html">Galleria</a><a href="#guida">La guida</a><a href="#podcast">Podcast</a><a href="#shop">Shop</a><a href="#partner">Collabora con noi</a></div>
+      <div class="foot-col"><h4>Seguici</h4><a href="https://www.instagram.com/portaporteseroma/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@portaporteseroma" target="_blank" rel="noopener">TikTok</a><a href="#">Spotify</a><a href="#">Facebook</a><a href="mailto:romaportaportese@gmail.com">romaportaportese@gmail.com</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2024 P.P.R. SRLS · Viale di Trastevere 319, 00153 Roma</span><span>Fatto a Roma, ogni domenica.</span></div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll('.rise').forEach((el,i)=>{el.style.transitionDelay=Math.min(i%4*0.06,0.18)+'s';io.observe(el);});
+</script>
+</body>
+</html>

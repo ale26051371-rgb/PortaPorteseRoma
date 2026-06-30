@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>La storia di Porta Portese — dal 1644 a oggi | Porta Portese Roma</title>
+<meta name="description" content="La storia di Porta Portese: la porta voluta da Urbano VIII nel 1644, il mercato nato dalle macerie del dopoguerra, il cinema, la canzone, e il mercato di oggi." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3ECDC; --paper-2:#EDE4D0; --ink:#17120E; --ink-soft:#4A4138;
+    --red:#A8362A; --red-deep:#5E1B20; --stone:#D6CAB1; --stone-line:#C9BCA0;
+    --cream-card:#FBF6EA; --apricot:#E7A99A; --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.04;margin:0;}
+  .eyebrow{font-family:"Archivo",sans-serif;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);display:inline-flex;align-items:center;gap:10px;}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--red);display:inline-block;}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;padding:14px 24px;border-radius:2px;cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);transition:transform .18s ease,background .18s ease,color .18s ease;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn--red{background:var(--red);border-color:var(--red);}
+  .btn--ghost{background:transparent;color:var(--ink);}
+  .btn--ghost:hover{background:var(--ink);color:var(--paper);}
+  .btn .arr{transition:transform .18s ease;}
+  .btn:hover .arr{transform:translateX(4px);}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px;}
+  .arch path,.arch line,.arch rect{stroke:var(--ink);fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(243,236,220,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--stone-line);}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;max-width:var(--maxw);margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:11px;}
+  .brand svg{width:30px;height:34px;}
+  .brand-logo{height:44px;width:auto;display:block;}
+  .foot-logo{height:64px;width:auto;display:block;}
+  .brand .bt{font-family:"Fraunces",serif;font-weight:600;font-size:18px;line-height:.92;}
+  .brand .bt small{display:block;font-family:"Archivo",sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.34em;color:var(--ink-soft);}
+  .nav-links{display:flex;align-items:center;gap:26px;}
+  .nav-links a{font-size:14.5px;font-weight:500;position:relative;padding:4px 0;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--red);transition:width .2s ease;}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+  .nav-links a.active{color:var(--red);}
+  .nav-shop{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;background:var(--red);color:var(--paper);padding:9px 18px;border-radius:2px;}
+  .nav-shop:hover{background:var(--red-deep);}
+  .menu-btn{display:none;background:none;border:0;color:var(--ink);cursor:pointer;}
+
+  .rise{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+  .rise.in{opacity:1;transform:none;}
+
+  /* DOC HERO */
+  .doc-hero{position:relative;padding:70px 0 40px;overflow:hidden;}
+  .doc-hero .crumb{font-size:13px;color:var(--ink-soft);margin-bottom:22px;letter-spacing:.02em;}
+  .doc-hero .crumb a:hover{color:var(--red);}
+  .doc-hero h1{font-size:clamp(46px,8.5vw,104px);letter-spacing:-.025em;max-width:14ch;}
+  .doc-hero .sub{font-size:clamp(18px,2.2vw,23px);color:var(--ink-soft);max-width:54ch;margin-top:22px;font-family:"Fraunces",serif;font-style:italic;}
+  .doc-hero .hmeta{display:flex;gap:30px;margin-top:32px;flex-wrap:wrap;}
+  .doc-hero .hmeta div{border-left:2px solid var(--stone-line);padding-left:13px;}
+  .doc-hero .hmeta b{font-family:"Fraunces",serif;font-size:22px;display:block;line-height:1;}
+  .doc-hero .hmeta span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);}
+  .doc-hero .wm{position:absolute;right:-30px;top:-10px;width:34%;max-width:380px;opacity:.07;z-index:0;}
+  .doc-hero .wm path,.doc-hero .wm line,.doc-hero .wm rect{stroke:var(--ink);}
+
+  /* TIMELINE */
+  .timeline{background:var(--ink);color:var(--paper);padding:84px 0;}
+  .timeline .eyebrow{color:var(--apricot);} .timeline .eyebrow::before{background:var(--apricot);}
+  .timeline h2{color:var(--paper);font-size:clamp(30px,4.4vw,46px);margin-top:14px;max-width:20ch;}
+  .tl{margin-top:48px;position:relative;}
+  .tl::before{content:"";position:absolute;left:96px;top:8px;bottom:8px;width:2px;background:#3a2f25;}
+  .tl-row{display:grid;grid-template-columns:96px 1fr;gap:34px;padding:18px 0;position:relative;}
+  .tl-row .yr{font-family:"Fraunces",serif;font-size:23px;color:var(--apricot);text-align:right;line-height:1.1;}
+  .tl-row .yr small{display:block;font-family:"Archivo",sans-serif;font-size:11px;color:#8d8273;letter-spacing:.05em;}
+  .tl-row .body{position:relative;padding-left:30px;}
+  .tl-row .body::before{content:"";position:absolute;left:-22px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);box-shadow:0 0 0 2px var(--apricot);}
+  .tl-row .body h3{color:var(--paper);font-size:20px;margin-bottom:6px;}
+  .tl-row .body p{color:#C9BDAB;font-size:15px;margin:0;max-width:60ch;line-height:1.55;}
+  .tl-row.key .body::before{background:var(--red);box-shadow:0 0 0 2px var(--red);}
+
+  /* ARTICLE */
+  .article{padding:84px 0;}
+  .article-col{max-width:720px;margin:0 auto;}
+  .chapter{margin-bottom:64px;}
+  .chapter .ch-no{font-family:"Archivo",sans-serif;font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--red);text-transform:uppercase;}
+  .chapter h2{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.015em;margin:12px 0 22px;}
+  .chapter p{margin:0 0 20px;font-size:18px;line-height:1.72;}
+  .chapter p.intro::first-letter{font-family:"Fraunces",serif;font-weight:600;font-size:74px;line-height:.7;float:left;margin:8px 12px 0 0;color:var(--red);}
+  .pullquote{font-family:"Fraunces",serif;font-style:italic;font-size:clamp(24px,3.4vw,34px);line-height:1.3;color:var(--ink);border-left:3px solid var(--red);padding:6px 0 6px 26px;margin:36px 0;}
+  .figure{margin:36px 0;}
+  .figure .frame{position:relative;aspect-ratio:16/10;border-radius:3px;overflow:hidden;border:1px solid var(--stone-line);filter:grayscale(1);background:linear-gradient(155deg,#9a8e7c 0%,#4a4339 55%,#211c16 100%);display:grid;place-items:center;}
+  .figure .frame .gh{opacity:.55;width:30%;}
+  .figure .frame .gh path,.figure .frame .gh line{stroke:#fff;stroke-width:2;}
+  .figure .frame .note{position:absolute;top:10px;left:10px;font-family:"Archivo",sans-serif;font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.42);padding:5px 9px;border-radius:2px;}
+  .figure figcaption{font-size:13.5px;color:var(--ink-soft);margin-top:10px;font-style:italic;}
+  .factbox{background:var(--cream-card);border:1px solid var(--stone-line);border-left:3px solid var(--red);border-radius:3px;padding:22px 24px;margin:34px 0;}
+  .factbox b{font-family:"Archivo",sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:8px;}
+  .factbox p{margin:0;font-size:15.5px;color:var(--ink-soft);line-height:1.6;}
+
+  /* END CTA */
+  .endcta{background:var(--paper-2);border-top:1px solid var(--stone-line);padding:72px 0;}
+  .endcta-in{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;}
+  .endcta h2{font-size:clamp(28px,4vw,42px);max-width:18ch;}
+  .endcta .acts{display:flex;gap:14px;flex-wrap:wrap;}
+
+  /* FOOTER */
+  footer{background:var(--paper);border-top:1px solid var(--stone-line);padding:54px 0 30px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;}
+  .foot-tag{font-family:"Fraunces",serif;font-style:italic;color:var(--red);font-size:18px;margin-top:8px;}
+  .foot-col h4{font-family:"Archivo",sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 14px;}
+  .foot-col a{display:block;padding:5px 0;font-size:14.5px;}
+  .foot-col a:hover{color:var(--red);}
+  .foot-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid var(--stone-line);font-size:12.5px;color:var(--ink-soft);}
+
+  @media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;}.nav-links{display:none;}.menu-btn{display:block;}}
+  @media(max-width:560px){
+    body{font-size:16px;}.wrap{padding:0 20px;}.nav-in{padding:12px 20px;}
+    .tl::before{left:62px;}.tl-row{grid-template-columns:62px 1fr;gap:18px;}
+    .tl-row .yr{font-size:18px;}.foot-grid{grid-template-columns:1fr;}
+    .chapter p.intro::first-letter{font-size:60px;}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.rise{opacity:1;transform:none;}html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html" aria-label="Porta Portese Roma — home"><img class="brand-logo" src="logo-black.png" alt="Porta Portese Roma"></a>
+    <nav class="nav-links" aria-label="Principale">
+      <a href="storia.html" class="active">La storia</a>
+      <a href="galleria.html">Galleria</a>
+      <a href="index.html#guida">La guida</a>
+      <a href="index.html#podcast">Podcast</a>
+      <a href="index.html#shop">Shop</a>
+    </nav>
+    <a class="nav-shop" href="index.html#shop">SHOP</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').scrollIntoView()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg></button>
+  </div>
+</header>
+
+<!-- DOC HERO -->
+<section class="doc-hero">
+  <svg viewBox="0 0 400 340" class="arch wm" aria-hidden="true"><path d="M40 330 V120 H360 V330"/><line x1="150" y1="210" x2="250" y2="210"/><path d="M150 330 V210 Q150 150 200 150 Q250 150 250 210 V330"/><rect x="64" y="150" width="56" height="180"/><rect x="280" y="150" width="56" height="180"/><line x1="30" y1="120" x2="370" y2="120"/><line x1="135" y1="120" x2="135" y2="330"/><line x1="265" y1="120" x2="265" y2="330"/></svg>
+  <div class="wrap">
+    <p class="crumb rise"><a href="index.html">Home</a> &nbsp;/&nbsp; La storia</p>
+    <h1 class="rise">La storia di Porta Portese</h1>
+    <p class="sub rise">Una porta voluta da un papa. Un mercato nato dalle macerie. Una domenica che da ottant'anni si ripete, uguale e diversa.</p>
+    <div class="hmeta rise">
+      <div><b>1644</b><span>la porta</span></div>
+      <div><b>1945</b><span>il mercato</span></div>
+      <div><b>~1000</b><span>banchi oggi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline">
+  <div class="wrap">
+    <span class="eyebrow rise">La linea del tempo</span>
+    <h2 class="rise">Diciotto secoli su uno stesso passaggio, dal porto sul Tevere al mercato della domenica.</h2>
+    <div class="tl">
+      <div class="tl-row rise"><div class="yr">401–403<small>d.C.</small></div><div class="body"><h3>L'antica Porta Portuensis</h3><p>Nel rinforzo delle Mura Aureliane sotto l'imperatore Onorio, la porta da cui partiva la Via Portuense verso i porti imperiali mantiene — caso più unico che raro — i suoi due fornici, per agevolare i commerci fluviali.</p></div></div>
+      <div class="tl-row rise"><div class="yr">1643</div><div class="body"><h3>Urbano VIII e le Mura Gianicolensi</h3><p>Dopo la Guerra di Castro, papa Urbano VIII Barberini ordina di fortificare la riva destra del Tevere e il Gianicolo. La vecchia Porta Portuensis viene demolita per far posto alla nuova cinta.</p></div></div>
+      <div class="tl-row rise key"><div class="yr">1644</div><div class="body"><h3>Nasce Porta Portese</h3><p>L'architetto Marcantonio De Rossi costruisce la nuova porta, arretrata di un centinaio di metri sullo stesso asse stradale. Urbano VIII muore prima dell'inaugurazione: sarà Innocenzo X Pamphilj ad apporre il proprio stemma sul fornice. Da qui il nome "Portese", deformazione popolare di "Portuense".</p></div></div>
+      <div class="tl-row rise key"><div class="yr">~1945</div><div class="body"><h3>Il mercato del dopoguerra</h3><p>Tra le macerie della guerra nasce, subito fuori della porta, il mercato delle pulci: erede della "borsa nera" che prima si teneva a Campo de' Fiori. Si vende e si scambia di tutto, per necessità prima ancora che per passione.</p></div></div>
+      <div class="tl-row rise"><div class="yr">Anni<small>'50–'60</small></div><div class="body"><h3>Il surplus americano e il cinema</h3><p>Con la partenza degli americani, i banchi si riempiono di divise, anfibi e giubbotti mimetici. In quegli anni Porta Portese fa da sfondo al cinema italiano, da "Ladri di biciclette" di De Sica a "I soliti ignoti" di Monicelli.</p></div></div>
+      <div class="tl-row rise"><div class="yr">1972</div><div class="body"><h3>La canzone</h3><p>Un giovane Claudio Baglioni ambienta tra i banchi del mercato la canzone che ne porta il nome. Da quel momento Porta Portese non è più solo un luogo romano: entra nell'immaginario di tutta Italia.</p></div></div>
+      <div class="tl-row rise key"><div class="yr">Oggi</div><div class="body"><h3>Mille banchi, ogni domenica</h3><p>Il mercato si tiene ancora solo la domenica mattina, dall'alba alle 14, e si estende dalla porta verso piazza Ippolito Nievo, via Ettore Rolli e viale Trastevere. Resta il più grande e popolare mercato non alimentare di Roma.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLE -->
+<article class="article">
+  <div class="wrap article-col">
+
+    <section class="chapter rise">
+      <span class="ch-no">Capitolo uno</span>
+      <h2>La porta che guarda il fiume</h2>
+      <p class="intro">Porta Portese non somiglia a nessun'altra porta di Roma. Niente torri laterali, niente cammino di ronda merlato: colonne massicce che reggono una sorta di balconata, due nicchie rimaste vuote, un'aria di cosa lasciata a metà. Una porta "incompiuta", la chiamano — e in quell'incompiutezza c'è già qualcosa di profondamente popolare.</p>
+      <p>La sua ragione non è mai stata difensiva, ma commerciale. A pochi passi, dentro le mura, sorgeva Ripa Grande, il principale porto fluviale della città: qui arrivavano e ripartivano le merci che risalivano il Tevere dal mare. Appena fuori venne costruito l'arsenale pontificio, e accanto la casa del dazio. Porta Portese era, prima di ogni altra cosa, una soglia di scambio: un posto dove le cose passavano di mano.</p>
+      <div class="figure">
+        <div class="frame"><span class="note">Archivio · da inserire</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <figcaption>La porta vista dal lato del mercato. Inserisci qui una foto storica o un'incisione d'epoca.</figcaption>
+      </div>
+      <div class="factbox"><b>Lo stemma sul fornice</b><p>Quando i lavori finirono, Urbano VIII era già morto. Fu il suo successore, Innocenzo X Pamphilj, ad apporre il proprio stemma sopra l'arco principale: per questo sulla porta non leggi il nome di chi la volle, ma di chi la inaugurò.</p></div>
+    </section>
+
+    <section class="chapter rise">
+      <span class="ch-no">Capitolo due</span>
+      <h2>Il mercato nato dalle macerie</h2>
+      <p>Il mercato che oggi conosciamo non ha nulla di pianificato. Nasce intorno al 1945, nel cuore di una città uscita a pezzi dalla guerra, come naturale prosecuzione della borsa nera che fino ad allora si era tenuta a Campo de' Fiori. Si vendeva quello che c'era: vestiti smessi, utensili, ricambi, qualunque cosa potesse servire o essere rivenduta.</p>
+      <p>Poi arrivò il surplus. Con la fine dell'occupazione alleata, i banchi si riempirono di materiale militare americano — divise, zaini, giubbotti mimetici, scarponi da marcia — e Porta Portese diventò il posto dove i giovani romani andavano a cercare l'originale, il pezzo introvabile altrove. Le baracche lungo la strada, col tempo, si trasformarono: alcune in negozi fissi, altre nei banchi che ancora oggi smontano e rimontano ogni settimana.</p>
+      <p class="pullquote">Un mercato non si fonda. Si forma, banco dopo banco, finché un giorno è sempre stato lì.</p>
+    </section>
+
+    <section class="chapter rise">
+      <span class="ch-no">Capitolo tre</span>
+      <h2>Dentro la cultura di Roma</h2>
+      <p>Pochi luoghi popolari sono entrati così a fondo nell'immaginario italiano. Porta Portese è lo sfondo del cinema neorealista — compare in "Ladri di biciclette" di Vittorio De Sica e in "I soliti ignoti" di Mario Monicelli — proprio perché era il posto dove la Roma vera, quella che si arrangia, si vedeva senza filtri.</p>
+      <p>Nel 1972 un giovane Claudio Baglioni le dedica una canzone, ambientata una domenica mattina tra i banchi, con i suoi personaggi: la signora che vende vecchie fotografie, chi rifila patacche, la folla che cerca l'affare. Da quel momento il nome del mercato viaggia ben oltre Roma. Non a caso, persino un giornale di annunci gratuiti per la città e il Lazio prenderà lo stesso nome: ormai "Porta Portese" vuol dire, semplicemente, mercato.</p>
+      <div class="figure">
+        <div class="frame"><span class="note">Archivio · da inserire</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <figcaption>I banchi negli anni d'oro del mercato. Inserisci qui una foto del tuo archivio storico.</figcaption>
+      </div>
+    </section>
+
+    <section class="chapter rise">
+      <span class="ch-no">Capitolo quattro</span>
+      <h2>Porta Portese oggi</h2>
+      <p>Ottant'anni dopo, la domenica mattina è rimasta la stessa e completamente diversa. I banchi sono quasi mille, si svegliano all'alba e ripiombano nel sonno verso le 14. Il mercato si allarga dalla porta verso piazza Ippolito Nievo, via Ettore Rolli e viale Trastevere, e mescola come sempre romani di vecchia data, turisti, collezionisti, curiosi e nuovi venditori arrivati da ogni parte del mondo.</p>
+      <p>Quello che non è cambiato è lo spirito: l'imprevedibilità, la contrattazione, l'idea che ogni oggetto abbia avuto una vita prima della tua. È questo che Porta Portese Roma prova a custodire e raccontare — non un mercato qualunque, ma uno dei pochi posti dove Roma è ancora, ogni settimana, perfettamente sé stessa.</p>
+      <div class="factbox"><b>Una nota sulle fonti</b><p>Le date e i fatti storici di questa pagina sono basati su fonti pubbliche (Wikipedia, Turismo Roma, Roma Segreta). Prima della pubblicazione, vale la pena rileggerli e integrarli con la conoscenza diretta del mercato.</p></div>
+    </section>
+
+  </div>
+</article>
+
+<!-- END CTA -->
+<section class="endcta">
+  <div class="wrap endcta-in">
+    <h2>La storia continua ogni domenica. Vienila a vedere.</h2>
+    <div class="acts">
+      <a class="btn btn--red" href="galleria.html">Sfoglia l'archivio <span class="arr">→</span></a>
+      <a class="btn btn--ghost" href="index.html#guida">Leggi la guida</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img class="foot-logo" src="logo-black.png" alt="Porta Portese Roma">
+        <p class="foot-tag">"Non rubare, è già rubato."</p>
+        <p style="font-size:14px;color:var(--ink-soft);max-width:34ch;margin-top:10px;">Il progetto creativo e culturale che racconta il mercato più iconico di Roma.</p>
+      </div>
+      <div class="foot-col"><h4>Esplora</h4><a href="storia.html">La storia</a><a href="galleria.html">Galleria</a><a href="index.html#guida">La guida</a><a href="index.html#podcast">Podcast</a><a href="index.html#shop">Shop</a></div>
+      <div class="foot-col"><h4>Seguici</h4><a href="https://www.instagram.com/portaporteseroma/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@portaporteseroma" target="_blank" rel="noopener">TikTok</a><a href="#">Spotify</a><a href="mailto:romaportaportese@gmail.com">romaportaportese@gmail.com</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2024 P.P.R. SRLS · Viale di Trastevere 319, 00153 Roma</span><span>Fatto a Roma, ogni domenica.</span></div>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll('.rise').forEach((el,i)=>{el.style.transitionDelay=Math.min(i%3*0.05,0.12)+'s';io.observe(el);});
+</script>
+</body>
+</html>

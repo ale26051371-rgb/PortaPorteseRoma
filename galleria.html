@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Galleria & Archivio — le immagini di Porta Portese | Porta Portese Roma</title>
+<meta name="description" content="L'archivio visivo di Porta Portese: foto storiche dal dopoguerra a oggi, il mercato, la porta, i volti e i banchi. Filtra per epoca e sfoglia la galleria." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3ECDC; --paper-2:#EDE4D0; --ink:#17120E; --ink-soft:#4A4138;
+    --red:#A8362A; --red-deep:#5E1B20; --stone:#D6CAB1; --stone-line:#C9BCA0;
+    --cream-card:#FBF6EA; --apricot:#E7A99A; --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.04;margin:0;}
+  .eyebrow{font-family:"Archivo",sans-serif;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);display:inline-flex;align-items:center;gap:10px;}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--red);display:inline-block;}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;padding:14px 24px;border-radius:2px;cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);transition:transform .18s ease,background .18s ease,color .18s ease;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn--red{background:var(--red);border-color:var(--red);}
+  .btn--ghost{background:transparent;color:var(--ink);}
+  .btn--ghost:hover{background:var(--ink);color:var(--paper);}
+  .btn .arr{transition:transform .18s ease;}
+  .btn:hover .arr{transform:translateX(4px);}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px;}
+  .arch path,.arch line,.arch rect{stroke:var(--ink);fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(243,236,220,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--stone-line);}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;max-width:var(--maxw);margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:11px;}
+  .brand svg{width:30px;height:34px;}
+  .brand-logo{height:44px;width:auto;display:block;}
+  .foot-logo{height:64px;width:auto;display:block;}
+  .brand .bt{font-family:"Fraunces",serif;font-weight:600;font-size:18px;line-height:.92;}
+  .brand .bt small{display:block;font-family:"Archivo",sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.34em;color:var(--ink-soft);}
+  .nav-links{display:flex;align-items:center;gap:26px;}
+  .nav-links a{font-size:14.5px;font-weight:500;position:relative;padding:4px 0;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--red);transition:width .2s ease;}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+  .nav-links a.active{color:var(--red);}
+  .nav-shop{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;background:var(--red);color:var(--paper);padding:9px 18px;border-radius:2px;}
+  .nav-shop:hover{background:var(--red-deep);}
+  .menu-btn{display:none;background:none;border:0;color:var(--ink);cursor:pointer;}
+
+  .rise{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+  .rise.in{opacity:1;transform:none;}
+
+  /* HERO */
+  .g-hero{padding:64px 0 34px;}
+  .g-hero .crumb{font-size:13px;color:var(--ink-soft);margin-bottom:20px;}
+  .g-hero .crumb a:hover{color:var(--red);}
+  .g-hero h1{font-size:clamp(46px,8.5vw,100px);letter-spacing:-.025em;}
+  .g-hero .sub{font-size:clamp(17px,2vw,21px);color:var(--ink-soft);max-width:56ch;margin-top:18px;}
+
+  /* FILTER BAR */
+  .filterbar{position:sticky;top:63px;z-index:40;background:rgba(243,236,220,.92);backdrop-filter:blur(8px);border-top:1px solid var(--stone-line);border-bottom:1px solid var(--stone-line);}
+  .filter-in{display:flex;gap:8px;align-items:center;padding:14px 28px;max-width:var(--maxw);margin:0 auto;overflow-x:auto;}
+  .chip{flex:0 0 auto;font-family:"Archivo",sans-serif;font-weight:600;font-size:13.5px;letter-spacing:.02em;padding:9px 16px;border-radius:40px;border:1.5px solid var(--stone-line);background:transparent;color:var(--ink-soft);cursor:pointer;transition:all .16s ease;white-space:nowrap;}
+  .chip:hover{border-color:var(--ink);color:var(--ink);}
+  .chip.active{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+  .chip .n{opacity:.6;font-weight:400;margin-left:5px;}
+
+  /* GRID (masonry via columns) */
+  .gallery{padding:40px 0 30px;}
+  .grid{columns:4 230px;column-gap:16px;}
+  .card{break-inside:avoid;margin:0 0 16px;display:block;width:100%;border:0;background:none;padding:0;text-align:left;cursor:pointer;}
+  .card .ph{position:relative;border:1px solid var(--stone-line);border-radius:3px;overflow:hidden;filter:grayscale(1) contrast(1.02);transition:transform .22s ease,filter .22s ease;}
+  .card:hover .ph{transform:translateY(-3px);filter:grayscale(1) contrast(1.08) brightness(1.04);}
+  .card .ph .gh{position:absolute;inset:0;display:grid;place-items:center;opacity:.5;}
+  .card .ph .gh svg{width:46%;}
+  .card .ph .gh svg path,.card .ph .gh svg line{stroke:#fff;stroke-width:2;}
+  .card .ph .note{position:absolute;left:8px;top:8px;font-family:"Archivo",sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.4);padding:4px 8px;border-radius:2px;}
+  .card .ph .yr{position:absolute;right:8px;bottom:8px;font-family:"Fraunces",serif;font-size:16px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5);}
+  .card .cap{font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.4;}
+  .card .cap b{color:var(--ink);font-family:"Archivo",sans-serif;font-weight:600;}
+  /* toned variants */
+  .t1{aspect-ratio:3/4;background:linear-gradient(160deg,#8d8273,#241f19);}
+  .t2{aspect-ratio:1/1;background:linear-gradient(150deg,#6f6759,#1b1712);}
+  .t3{aspect-ratio:4/5;background:linear-gradient(155deg,#a1958210,#3a3229);}
+  .t4{aspect-ratio:16/11;background:linear-gradient(160deg,#7c7264,#211c16);}
+  .t5{aspect-ratio:5/7;background:linear-gradient(140deg,#958978,#2c2620);}
+  .card[hidden]{display:none;}
+
+  /* CONTRIBUTE */
+  .contribute{background:var(--ink);color:var(--paper);padding:74px 0;border-top:1px solid #2a221b;}
+  .contribute .eyebrow{color:var(--apricot);} .contribute .eyebrow::before{background:var(--apricot);}
+  .contribute-in{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;}
+  .contribute h2{color:var(--paper);font-size:clamp(30px,4.4vw,48px);margin-top:14px;max-width:18ch;}
+  .contribute p{color:#C9BDAB;max-width:48ch;margin-top:16px;}
+  .cform{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;}
+  .cform input{flex:1 1 230px;min-width:0;padding:14px 16px;font-size:15px;font-family:"Archivo",sans-serif;border:1.5px solid var(--paper);border-radius:2px;background:transparent;color:var(--paper);}
+  .cform input::placeholder{color:#9a8f7e;}
+  .contribute .mini{font-size:12.5px;color:#9a8f7e;margin-top:12px;}
+  .contribute-art{display:flex;justify-content:center;}
+  .contribute-art .stack{position:relative;width:230px;height:230px;}
+  .contribute-art .pl{position:absolute;width:150px;height:185px;border:1px solid #4a4339;border-radius:3px;filter:grayscale(1);background:linear-gradient(160deg,#7c7264,#211c16);box-shadow:0 8px 24px rgba(0,0,0,.4);}
+  .contribute-art .pl:nth-child(1){transform:rotate(-9deg) translate(-18px,8px);}
+  .contribute-art .pl:nth-child(2){transform:rotate(4deg) translate(34px,-6px);}
+  .contribute-art .pl:nth-child(3){transform:rotate(-2deg) translate(8px,30px);}
+
+  /* LIGHTBOX */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(12,10,8,.92);display:none;align-items:center;justify-content:center;padding:30px;}
+  .lb.open{display:flex;}
+  .lb-inner{max-width:760px;width:100%;}
+  .lb-img{position:relative;border-radius:4px;overflow:hidden;filter:grayscale(1);aspect-ratio:4/3;background:linear-gradient(155deg,#8d8273,#211c16);display:grid;place-items:center;}
+  .lb-img .gh{opacity:.5;width:24%;}
+  .lb-img .gh path,.lb-img .gh line{stroke:#fff;stroke-width:2;}
+  .lb-img .note{position:absolute;left:12px;top:12px;font-family:"Archivo",sans-serif;font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);padding:5px 10px;border-radius:2px;}
+  .lb-cap{color:var(--paper);margin-top:16px;display:flex;justify-content:space-between;gap:20px;align-items:baseline;flex-wrap:wrap;}
+  .lb-cap b{font-family:"Fraunces",serif;font-size:20px;font-weight:500;}
+  .lb-cap span{font-size:13px;color:#B7AB98;}
+  .lb-close{position:absolute;top:22px;right:26px;background:none;border:0;color:var(--paper);cursor:pointer;font-size:30px;line-height:1;}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:20px;}
+  .lb-prev{left:24px;} .lb-next{right:24px;}
+
+  /* FOOTER */
+  footer{background:var(--paper);border-top:1px solid var(--stone-line);padding:54px 0 30px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;}
+  .foot-tag{font-family:"Fraunces",serif;font-style:italic;color:var(--red);font-size:18px;margin-top:8px;}
+  .foot-col h4{font-family:"Archivo",sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 14px;}
+  .foot-col a{display:block;padding:5px 0;font-size:14.5px;}
+  .foot-col a:hover{color:var(--red);}
+  .foot-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid var(--stone-line);font-size:12.5px;color:var(--ink-soft);}
+
+  @media(max-width:900px){.contribute-in{grid-template-columns:1fr;}.contribute-art{order:-1;}.foot-grid{grid-template-columns:1fr 1fr;}.nav-links{display:none;}.menu-btn{display:block;}.filterbar{top:63px;}}
+  @media(max-width:560px){body{font-size:16px;}.wrap{padding:0 20px;}.nav-in{padding:12px 20px;}.grid{columns:2 150px;}.foot-grid{grid-template-columns:1fr;}.filter-in{padding:12px 20px;}.lb-nav{display:none;}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.rise{opacity:1;transform:none;}html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html" aria-label="Porta Portese Roma — home"><img class="brand-logo" src="logo-black.png" alt="Porta Portese Roma"></a>
+    <nav class="nav-links" aria-label="Principale">
+      <a href="storia.html">La storia</a>
+      <a href="galleria.html" class="active">Galleria</a>
+      <a href="index.html#guida">La guida</a>
+      <a href="index.html#podcast">Podcast</a>
+      <a href="index.html#shop">Shop</a>
+    </nav>
+    <a class="nav-shop" href="index.html#shop">SHOP</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').scrollIntoView()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="g-hero">
+  <div class="wrap">
+    <p class="crumb rise"><a href="index.html">Home</a> &nbsp;/&nbsp; Galleria</p>
+    <h1 class="rise">L'archivio</h1>
+    <p class="sub rise">Ottant'anni di domeniche, raccolti in un posto solo. Le foto del mercato, della porta, dei volti e dei banchi — dal dopoguerra a oggi.</p>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filterbar">
+  <div class="filter-in" id="filters" role="tablist" aria-label="Filtra per epoca">
+    <button class="chip active" data-filter="all" role="tab" aria-selected="true">Tutte <span class="n">14</span></button>
+    <button class="chip" data-filter="dopoguerra" role="tab">Il dopoguerra <span class="n">'45–'59</span></button>
+    <button class="chip" data-filter="oro" role="tab">Gli anni d'oro <span class="n">'60–'80</span></button>
+    <button class="chip" data-filter="oggi" role="tab">Il mercato oggi</button>
+    <button class="chip" data-filter="porta" role="tab">La porta</button>
+  </div>
+</div>
+
+<!-- GRID -->
+<section class="gallery">
+  <div class="wrap">
+    <div class="grid" id="grid">
+
+      <button class="card" data-cat="porta" data-year="1644" data-title="La porta nel Seicento" data-desc="Incisione d'epoca della Porta Portese — La porta">
+        <div class="ph t1"><span class="note">La porta</span><span class="yr">1644</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <p class="cap"><b>La porta nel Seicento</b> — incisione d'epoca</p>
+      </button>
+
+      <button class="card" data-cat="dopoguerra" data-year="1948" data-title="I primi banchi" data-desc="Il mercato delle pulci nel dopoguerra — Il dopoguerra">
+        <div class="ph t2"><span class="note">Dopoguerra</span><span class="yr">1948</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <p class="cap"><b>I primi banchi</b> — il mercato delle pulci</p>
+      </button>
+
+      <button class="card" data-cat="dopoguerra" data-year="1951" data-title="Surplus americano" data-desc="Divise e materiale militare sui banchi — Il dopoguerra">
+        <div class="ph t5"><span class="note">Dopoguerra</span><span class="yr">1951</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <p class="cap"><b>Surplus americano</b> — divise e anfibi</p>
+      </button>
+
+      <button class="card" data-cat="oro" data-year="1962" data-title="Domenica mattina" data-desc="La folla tra i banchi negli anni '60 — Gli anni d'oro">
+        <div class="ph t4"><span class="note">Anni d'oro</span><span class="yr">1962</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <p class="cap"><b>Domenica mattina</b> — la folla tra i banchi</p>
+      </button>
+
+      <button class="card" data-cat="oro" data-year="1958" data-title="Il rigattiere" data-desc="Un venditore di stampe e quadri — Gli anni d'oro">
+        <div class="ph t1"><span class="note">Anni d'oro</span><span class="yr">1958</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <p class="cap"><b>Il rigattiere</b> — stampe e quadri</p>
+      </button>
+
+      <button class="card" data-cat="oro" data-year="1965" data-title="Bancarella di ferramenta" data-desc="Utensili e ricambi usati — Gli anni d'oro">
+        <div class="ph t2"><span class="note">Anni d'oro</span><span class="yr">1965</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <p class="cap"><b>Ferramenta usata</b> — utensili e ricambi</p>
+      </button>
+
+      <button class="card" data-cat="oro" data-year="1974" data-title="Abiti d'occasione" data-desc="Le grucce di vestiti lungo il muro — Gli anni d'oro">
+        <div class="ph t5"><span class="note">Anni d'oro</span><span class="yr">1974</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <p class="cap"><b>Abiti d'occasione</b> — vestiti lungo il muro</p>
+      </button>
+
+      <button class="card" data-cat="porta" data-year="1970" data-title="L'arco, vista dal mercato" data-desc="La porta sullo sfondo dei banchi — La porta">
+        <div class="ph t3"><span class="note">La porta</span><span class="yr">1970</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <p class="cap"><b>L'arco</b> — vista dal mercato</p>
+      </button>
+
+      <button class="card" data-cat="oggi" data-year="Oggi" data-title="Frugare tra i capi" data-desc="Le mani nelle cataste di vestiti — Il mercato oggi">
+        <div class="ph t2"><span class="note">Oggi</span><span class="yr">Oggi</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <p class="cap"><b>Frugare tra i capi</b> — le mani nelle cataste</p>
+      </button>
+
+      <button class="card" data-cat="oggi" data-year="Oggi" data-title="Strumenti usati" data-desc="Un banco di strumenti musicali — Il mercato oggi">
+        <div class="ph t4"><span class="note">Oggi</span><span class="yr">Oggi</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <p class="cap"><b>Strumenti usati</b> — un banco di musica</p>
+      </button>
+
+      <button class="card" data-cat="oggi" data-year="Oggi" data-title="Volti del mercato" data-desc="Un venditore con i suoi cani — Il mercato oggi">
+        <div class="ph t5"><span class="note">Oggi</span><span class="yr">Oggi</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <p class="cap"><b>Volti del mercato</b> — un venditore e i suoi cani</p>
+      </button>
+
+      <button class="card" data-cat="oggi" data-year="Oggi" data-title="La domenica di oggi" data-desc="La folla contemporanea tra i banchi — Il mercato oggi">
+        <div class="ph t1"><span class="note">Oggi</span><span class="yr">Oggi</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <p class="cap"><b>La domenica di oggi</b> — la folla tra i banchi</p>
+      </button>
+
+      <button class="card" data-cat="dopoguerra" data-year="1955" data-title="Bambini al mercato" data-desc="I più piccoli tra le bancarelle — Il dopoguerra">
+        <div class="ph t3"><span class="note">Dopoguerra</span><span class="yr">1955</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <p class="cap"><b>Bambini al mercato</b> — tra le bancarelle</p>
+      </button>
+
+      <button class="card" data-cat="oro" data-year="1972" data-title="Il banditore" data-desc="Un venditore richiama i clienti — Gli anni d'oro">
+        <div class="ph t4"><span class="note">Anni d'oro</span><span class="yr">1972</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+        <p class="cap"><b>Il banditore</b> — richiama i clienti</p>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTRIBUTE -->
+<section class="contribute">
+  <div class="wrap contribute-in">
+    <div class="rise">
+      <span class="eyebrow">Aiutaci a ricostruire l'archivio</span>
+      <h2>Hai una foto di Porta Portese?</h2>
+      <p>L'archivio del mercato è sparso tra cassetti, album di famiglia e vecchie scatole di scarpe. Se hai una foto — di ieri o di cinquant'anni fa — raccontacela: vogliamo conservarla qui, con il tuo nome accanto.</p>
+      <form class="cform" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.nextElementSibling.style.display='block';">
+        <input type="email" required placeholder="La tua email" aria-label="La tua email" />
+        <button class="btn btn--red" type="submit">Contribuisci</button>
+      </form>
+      <p class="mini" style="display:none;color:var(--apricot);font-weight:600;">Grazie. Ti scriviamo noi per i dettagli.</p>
+      <p class="mini">Ti ricontattiamo per capire come digitalizzarla al meglio.</p>
+    </div>
+    <div class="contribute-art rise">
+      <div class="stack"><span class="pl"></span><span class="pl"></span><span class="pl"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img class="foot-logo" src="logo-black.png" alt="Porta Portese Roma">
+        <p class="foot-tag">"Non rubare, è già rubato."</p>
+        <p style="font-size:14px;color:var(--ink-soft);max-width:34ch;margin-top:10px;">Il progetto creativo e culturale che racconta il mercato più iconico di Roma.</p>
+      </div>
+      <div class="foot-col"><h4>Esplora</h4><a href="storia.html">La storia</a><a href="galleria.html">Galleria</a><a href="index.html#guida">La guida</a><a href="index.html#podcast">Podcast</a><a href="index.html#shop">Shop</a></div>
+      <div class="foot-col"><h4>Seguici</h4><a href="https://www.instagram.com/portaporteseroma/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@portaporteseroma" target="_blank" rel="noopener">TikTok</a><a href="#">Spotify</a><a href="mailto:romaportaportese@gmail.com">romaportaportese@gmail.com</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2024 P.P.R. SRLS · Viale di Trastevere 319, 00153 Roma</span><span>Fatto a Roma, ogni domenica.</span></div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Immagine ingrandita">
+  <button class="lb-close" id="lbClose" aria-label="Chiudi">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Precedente">‹</button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Successiva">›</button>
+  <div class="lb-inner">
+    <div class="lb-img t1" id="lbImg"><span class="note">Archivio · da inserire</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div></div>
+    <div class="lb-cap"><b id="lbTitle">Titolo</b><span id="lbMeta">Epoca · anno</span></div>
+  </div>
+</div>
+
+<script>
+  // reveal
+  const io=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.1});
+  document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+
+  // filter
+  const chips=[...document.querySelectorAll('.chip')];
+  const cards=[...document.querySelectorAll('.card')];
+  chips.forEach(c=>c.addEventListener('click',()=>{
+    chips.forEach(x=>{x.classList.remove('active');x.setAttribute('aria-selected','false');});
+    c.classList.add('active');c.setAttribute('aria-selected','true');
+    const f=c.dataset.filter;
+    cards.forEach(card=>{card.hidden = !(f==='all'||card.dataset.cat===f);});
+  }));
+
+  // lightbox
+  const lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'),
+        lbTitle=document.getElementById('lbTitle'), lbMeta=document.getElementById('lbMeta');
+  let cur=0;
+  function visibleCards(){return cards.filter(c=>!c.hidden);}
+  function openLB(card){
+    const list=visibleCards(); cur=list.indexOf(card);
+    paint(card); lb.classList.add('open'); document.body.style.overflow='hidden';
+  }
+  function paint(card){
+    const tone=[...card.querySelector('.ph').classList].find(c=>/^t\d$/.test(c));
+    lbImg.className='lb-img '+tone;
+    lbImg.innerHTML='<span class="note">Archivio · da inserire</span><div class="gh"><svg viewBox="0 0 60 68" class="arch"><path d="M6 64 V30 Q6 8 30 8 Q54 8 54 30 V64"/><path d="M22 64 V40 Q22 26 30 26 Q38 26 38 40 V64"/></svg></div>';
+    lbTitle.textContent=card.dataset.title;
+    lbMeta.textContent=card.dataset.desc.split(' — ')[1]+' · '+card.dataset.year;
+  }
+  function step(d){const list=visibleCards();cur=(cur+d+list.length)%list.length;paint(list[cur]);}
+  cards.forEach(c=>c.addEventListener('click',()=>openLB(c)));
+  document.getElementById('lbClose').onclick=()=>{lb.classList.remove('open');document.body.style.overflow='';};
+  document.getElementById('lbNext').onclick=()=>step(1);
+  document.getElementById('lbPrev').onclick=()=>step(-1);
+  lb.addEventListener('click',e=>{if(e.target===lb){lb.classList.remove('open');document.body.style.overflow='';}});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape'){lb.classList.remove('open');document.body.style.overflow='';}if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+</script>
+</body>
+</html>
